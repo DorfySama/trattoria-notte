@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservations | Trattoria Notte</title>
+  <meta name="description" content="Tell us when you are coming and how many of you there are.">
+  <meta name="theme-color" content="#2a0f15">
+  <link rel="icon" href="assets/images/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <header class="site-header">
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="overlay">
+      <span class="burger-line"></span>
+      <span class="burger-line"></span>
+      <span class="burger-line"></span>
+    </button>
+    <a class="logo" href="index.html">Trattoria Notte</a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="oval" href="index.html">Home</a>
+      <a class="oval" href="menu.html">Menu</a>
+      <a class="oval" href="reserve.html" aria-current="page">Reserve</a>
+    </nav>
+  </header>
+
+  <div class="overlay" id="overlay" inert>
+    <div class="overlay-arch"></div>
+    <nav class="overlay-nav" aria-label="Full screen">
+      <a class="oval" href="index.html">Home</a>
+      <a class="oval" href="menu.html">Menu</a>
+      <a class="oval" href="reserve.html" aria-current="page">Reservations</a>
+    </nav>
+  </div>
+
+  <main class="reserve-page">
+    <div class="arch reserve-photo curtain"><img src="assets/images/interior/interior.jpg" width="895" height="1120" alt="Small candlelit dining room seen through a brick arch"></div>
+    <div class="reserve-content">
+      <h1><span class="line"><span>Save your</span></span> <span class="line"><em>table</em></span></h1>
+      <p class="reserve-lead">Tell us when you are coming and how many of you there are.</p>
+      <form class="reserve-form">
+        <label class="field">Name
+          <input type="text" name="name" autocomplete="name" required>
+        </label>
+        <label class="field">Phone
+          <input type="tel" name="phone" autocomplete="tel" required>
+        </label>
+        <div class="field picker" data-picker="date">
+          <span id="date-label">Date</span>
+          <button class="picker-button" id="date-button" type="button" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="date-label date-value"><span id="date-value">Choose a date</span></button>
+          <div class="picker-panel" role="dialog" aria-labelledby="date-label"></div>
+          <p class="field-error" role="alert"></p>
+        </div>
+        <div class="field picker" data-picker="time">
+          <span id="time-label">Time</span>
+          <button class="picker-button" id="time-button" type="button" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="time-label time-value"><span id="time-value">18:00</span></button>
+          <div class="picker-panel" role="dialog" aria-labelledby="time-label"></div>
+        </div>
+        <div class="field picker" data-picker="guests">
+          <span id="guests-label">Guests</span>
+          <button class="picker-button" id="guests-button" type="button" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="guests-label guests-value"><span id="guests-value">2</span></button>
+          <div class="picker-panel" role="dialog" aria-labelledby="guests-label"></div>
+        </div>
+        <button class="button button-dark" type="submit"><span>Request a table</span></button>
+        <p class="form-note" role="status"></p>
+      </form>
+    </div>
+    <dl class="reserve-facts">
+      <div>
+        <dt>Hours</dt>
+        <dd>Tue to Sun, 12:00 to 23:00<br>Monday closed</dd>
+      </div>
+      <div>
+        <dt>Find us</dt>
+        <dd>12 Via della Luna<br>(demo address)</dd>
+      </div>
+    </dl>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div>
+      <h2 class="footer-title">Find us</h2>
+      <p>12 Via della Luna<br>Demo address, not a real place</p>
+    </div>
+    <div>
+      <h2 class="footer-title">Hours</h2>
+      <p>Tue to Sun, 12:00 to 23:00<br>Monday closed</p>
+    </div>
+    <p class="footer-bye" lang="it">A presto!</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>

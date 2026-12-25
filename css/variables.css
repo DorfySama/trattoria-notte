@@ -1,0 +1,33 @@
+@font-face { font-family: "Cormorant Garamond"; src: url("../assets/fonts/cormorant-garamond-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Cormorant Garamond"; src: url("../assets/fonts/cormorant-garamond-latin-wght-italic.woff2") format("woff2"); font-weight: 300 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Jost"; src: url("../assets/fonts/jost-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+
+:root {
+  /* Colours */
+  --burgundy: #2a0f15;
+  --cream: #efe4cf;
+  --green: #16261e;
+  --gold: #c9a45c;
+  --gold-light: #e0bd75;
+  --cream-soft: #d9c6b0;
+  --line: #57303a;
+
+  /* Type */
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Jost", "Segoe UI", sans-serif;
+  --size-display: clamp(3.25rem, 8.2vw, 7.5rem);
+  --size-title: clamp(2.5rem, 4.4vw, 4rem);
+  --size-name: clamp(1.625rem, 2.2vw, 2rem);
+
+  /* Space */
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --section: clamp(5rem, 10vw, 9rem);
+  --header: 88px;
+
+  /* Motion */
+  --ease: cubic-bezier(.22, .8, .26, 1);
+}
+
+@media (max-width: 760px) {
+  :root { --header: 72px; }
+}

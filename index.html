@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trattoria Notte</title>
+  <meta name="description" content="Wood-fired pizza and handmade pasta">
+  <meta name="theme-color" content="#2a0f15">
+  <link rel="icon" href="assets/images/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <header class="site-header">
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="overlay">
+      <span class="burger-line"></span>
+      <span class="burger-line"></span>
+      <span class="burger-line"></span>
+    </button>
+    <a class="logo" href="index.html">Trattoria Notte</a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="oval" href="index.html" aria-current="page">Home</a>
+      <a class="oval" href="menu.html">Menu</a>
+      <a class="oval" href="reserve.html">Reserve</a>
+    </nav>
+  </header>
+
+  <div class="overlay" id="overlay" inert>
+    <div class="overlay-arch"></div>
+    <nav class="overlay-nav" aria-label="Full screen">
+      <a class="oval" href="index.html" aria-current="page">Home</a>
+      <a class="oval" href="menu.html">Menu</a>
+      <a class="oval" href="reserve.html">Reservations</a>
+    </nav>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <svg class="emblem" viewBox="0 0 220 220" fill="#c9a45c" role="img" aria-label="Trattoria Notte">
+          <defs>
+            <radialGradient id="emblem-glow"><stop offset="0" stop-color="#e0bd75" stop-opacity=".1"/><stop offset=".42" stop-color="#e0bd75" stop-opacity=".32"/><stop offset=".7" stop-color="#c9a45c" stop-opacity=".1"/><stop offset="1" stop-color="#c9a45c" stop-opacity="0"/></radialGradient>
+            <linearGradient id="emblem-shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6e0" stop-opacity="0"/><stop offset=".5" stop-color="#fff6e0"/><stop offset="1" stop-color="#fff6e0" stop-opacity="0"/></linearGradient>
+            <clipPath id="emblem-fork"><path d="M99 91C99 99 107 101 107 110L104.5 150Q104.5 154 109.2 154Q113.9 154 113.9 150L111.5 110C111.5 101 119.4 99 119.4 91L117.6 65.4a1 1 0 0 0-2 0L115.4 89.2a1.2 1.2 0 0 1-2.4 0L112.8 65.4a.95.95 0 0 0-1.9 0L110.4 89.2a1.2 1.2 0 0 1-2.4 0L107.4 65.4a.95.95 0 0 0-1.9 0L105.4 89.2a1.2 1.2 0 0 1-2.4 0L102.8 65.4a1 1 0 0 0-2 0z"/></clipPath>
+          </defs>
+          <circle class="emblem-glow" cx="110" cy="110" r="140" fill="url(#emblem-glow)"/>
+          <circle cx="110" cy="110" r="104" fill="none" stroke="#c9a45c"/>
+          <circle class="emblem-dots" cx="110" cy="110" r="94" fill="none" stroke="#c9a45c" stroke-width="3.6" stroke-dasharray="2.2 6.7486"/>
+          <path class="emblem-moon" d="M145.75 52.5A67.7 67.7 0 1 0 175 130A57.3 57.3 0 1 1 145.75 52.5z"/>
+          <g class="emblem-fork">
+            <path d="M99 91C99 99 107 101 107 110L104.5 150Q104.5 154 109.2 154Q113.9 154 113.9 150L111.5 110C111.5 101 119.4 99 119.4 91L117.6 65.4a1 1 0 0 0-2 0L115.4 89.2a1.2 1.2 0 0 1-2.4 0L112.8 65.4a.95.95 0 0 0-1.9 0L110.4 89.2a1.2 1.2 0 0 1-2.4 0L107.4 65.4a.95.95 0 0 0-1.9 0L105.4 89.2a1.2 1.2 0 0 1-2.4 0L102.8 65.4a1 1 0 0 0-2 0z"/>
+            <g clip-path="url(#emblem-fork)"><rect class="emblem-shine" x="96" y="154" width="27" height="36" fill="url(#emblem-shine)"/></g>
+          </g>
+          <g class="emblem-stars" fill="#fff6e0">
+            <path class="emblem-star" d="M165 63Q165 70 172 70Q165 70 165 77Q165 70 158 70Q165 70 165 63z"/>
+            <path class="emblem-star" d="M152 79.5Q152 84 156.5 84Q152 84 152 88.5Q152 84 147.5 84Q152 84 152 79.5z"/>
+            <path class="emblem-star" d="M174 87Q174 92 179 92Q174 92 174 97Q174 92 169 92Q174 92 174 87z"/>
+          </g>
+        </svg>
+        <h1><span class="line"><span>Slow evenings,</span></span> <span class="line"><em>Italian nights</em></span></h1>
+        <p class="lead">Wood-fired pizza and handmade pasta</p>
+        <a class="button" href="reserve.html"><span>Book a table</span></a>
+      </div>
+      <div class="hero-photo">
+        <div class="hero-scene">
+          <img src="assets/images/hero/hero.jpg" width="1344" height="756" alt="Pizza, pasta and red wine on a dark wooden table lit by candles" fetchpriority="high">
+          <i class="glow glow-1"></i>
+          <i class="glow glow-2"></i>
+          <i class="glow glow-3"></i>
+          <i class="glow glow-4"></i>
+        </div>
+      </div>
+    </section>
+
+    <section class="story">
+      <div class="arch curtain"><img src="assets/images/interior/oven.jpg" width="895" height="1120" alt="Pizza on a wooden peel going into a wood-fired brick oven" loading="lazy"></div>
+      <div class="story-text reveal">
+        <h2>Fire, flour and patience</h2>
+        <p>Our dough rests for two days before it meets the oven. Pasta is rolled by hand every afternoon, and the sauce takes as long as it needs.</p>
+        <a class="oval oval-link" href="menu.html">See the full menu</a>
+      </div>
+      <div class="arch story-chef curtain"><img src="assets/images/interior/chef.jpg" width="895" height="1120" alt="Hands stretching pizza dough on a floured counter" loading="lazy"></div>
+    </section>
+
+    <section class="favourites">
+      <h2 class="reveal">House favourites</h2>
+      <ul class="favourites-list">
+        <li class="favourite reveal">
+          <a href="menu.html#margherita">
+            <span class="arch favourite-photo"><img src="assets/images/menu/pizza-margherita.jpg" width="900" height="900" alt="" loading="lazy"></span>
+            <h3>Margherita</h3>
+            <span class="price">€9</span>
+          </a>
+        </li>
+        <li class="favourite reveal">
+          <a href="menu.html#tagliatelle-al-ragu">
+            <span class="arch favourite-photo"><img src="assets/images/menu/pasta-tagliatelle-al-ragu.jpg" width="900" height="900" alt="" loading="lazy"></span>
+            <h3>Tagliatelle al ragù</h3>
+            <span class="price">€13</span>
+          </a>
+        </li>
+        <li class="favourite reveal">
+          <a href="menu.html#tiramisu">
+            <span class="arch favourite-photo"><img src="assets/images/menu/dolci-tiramisu.jpg" width="900" height="900" alt="" loading="lazy"></span>
+            <h3>Tiramisù</h3>
+            <span class="price">€7</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="strip" lang="it">
+      <div class="strip-track">
+        <ul class="strip-group">
+          <li class="strip-item"><img src="assets/images/menu/pizza-margherita.jpg" width="900" height="900" alt="" loading="lazy"><span>La pizza</span></li>
+          <li class="strip-item"><img src="assets/images/menu/pasta-carbonara.jpg" width="900" height="900" alt="" loading="lazy"><span>La pasta</span></li>
+          <li class="strip-item"><img src="assets/images/menu/drinks-house-red.jpg" width="900" height="900" alt="" loading="lazy"><span>Il vino</span></li>
+          <li class="strip-item strip-wide"><img src="assets/images/interior/table.jpg" width="1248" height="832" alt="" loading="lazy"><span>La sera</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div>
+      <h2 class="footer-title">Find us</h2>
+      <p>12 Via della Luna<br>Demo address, not a real place</p>
+    </div>
+    <div>
+      <h2 class="footer-title">Hours</h2>
+      <p>Tue to Sun, 12:00 to 23:00<br>Monday closed</p>
+    </div>
+    <p class="footer-bye" lang="it">A presto!</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>

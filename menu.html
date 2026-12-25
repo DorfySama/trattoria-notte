@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu | Trattoria Notte</title>
+  <meta name="description" content="Our menu: Pizza, Pasta, Dolci, Drinks">
+  <meta name="theme-color" content="#2a0f15">
+  <link rel="icon" href="assets/images/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="expect" href="#footer" blocking="render">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <header class="site-header">
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="overlay">
+      <span class="burger-line"></span>
+      <span class="burger-line"></span>
+      <span class="burger-line"></span>
+    </button>
+    <a class="logo" href="index.html">Trattoria Notte</a>
+    <nav class="site-nav" aria-label="Main">
+      <a class="oval" href="index.html">Home</a>
+      <a class="oval" href="menu.html" aria-current="page">Menu</a>
+      <a class="oval" href="reserve.html">Reserve</a>
+    </nav>
+  </header>
+
+  <div class="overlay" id="overlay" inert>
+    <div class="overlay-arch"></div>
+    <nav class="overlay-nav" aria-label="Full screen">
+      <a class="oval" href="index.html">Home</a>
+      <a class="oval" href="menu.html" aria-current="page">Menu</a>
+      <a class="oval" href="reserve.html">Reservations</a>
+    </nav>
+  </div>
+
+  <main class="menu-page">
+    <h1 class="page-title"><span class="line"><span>Our menu</span></span></h1>
+    <div class="menu-layout">
+      <div class="plate">
+        <div class="arch plate-photo"><img class="is-current" src="assets/images/menu/pizza-margherita.jpg" width="900" height="900" alt=""></div>
+        <div class="plate-caption">
+          <p class="plate-name">Margherita</p>
+          <p class="plate-info">Tomato, mozzarella, basil</p>
+        </div>
+      </div>
+      <div>
+        <section class="menu-section reveal">
+          <h2>Pizza</h2>
+          <ul>
+            <li id="margherita">
+              <button class="dish" type="button" aria-pressed="true" data-image="assets/images/menu/pizza-margherita.jpg">
+                <span class="dish-name">Margherita</span>
+                <span class="dish-info">Tomato, mozzarella, basil</span>
+                <span class="price">€9</span>
+              </button>
+            </li>
+            <li id="diavola">
+              <button class="dish" type="button" aria-pressed="false" data-image="assets/images/menu/pizza-diavola.jpg">
+                <span class="dish-name">Diavola</span>
+                <span class="dish-info">Spicy salami, mozzarella, chilli</span>
+                <span class="price">€11</span>
+              </button>
+            </li>
+            <li id="quattro-formaggi">
+              <button class="dish" type="button" aria-pressed="false" data-image="assets/images/menu/pizza-quattro-formaggi.jpg">
+                <span class="dish-name">Quattro formaggi</span>
+                <span class="dish-info">Mozzarella, gorgonzola, parmesan, fontina</span>
+                <span class="price">€12</span>
+              </button>
+            </li>
+          </ul>
+        </section>
+        <section class="menu-section reveal">
+          <h2>Pasta</h2>
+          <ul>
+            <li id="tagliatelle-al-ragu">
+              <button class="dish" type="button" aria-pressed="false" data-image="assets/images/menu/pasta-tagliatelle-al-ragu.jpg">
+                <span class="dish-name">Tagliatelle al ragù</span>
+                <span class="dish-info">Slow-cooked beef and tomato</span>
+                <span class="price">€13</span>
+              </button>
+            </li>
+            <li id="carbonara">
+              <button class="dish" type="button" aria-pressed="false" data-image="assets/images/menu/pasta-carbonara.jpg">
+                <span class="dish-name">Carbonara</span>
+                <span class="dish-info">Egg, pecorino, guanciale</span>
+                <span class="price">€12</span>
+              </button>
+            </li>
+            <li id="pesto-genovese">
+              <button class="dish" type="button" aria-pressed="false" data-image="assets/images/menu/pasta-pesto-genovese.jpg">
+                <span class="dish-name">Pesto genovese</span>
+                <span class="dish-info">Basil, pine nuts, parmesan</span>
+                <span class="price">€11</span>
+              </button>
+            </li>
+          </ul>
+        </section>
+        <section class="menu-section reveal">
+          <h2>Dolci</h2>
+          <ul>
+            <li id="tiramisu">
+              <button class="dish" type="button" aria-pressed="false" data-image="assets/images/menu/dolci-tiramisu.jpg">
+                <span class="dish-name">Tiramisù</span>
+                <span class="dish-info">Mascarpone, coffee, cocoa</span>
+                <span class="price">€7</span>
+              </button>
+            </li>
+            <li id="panna-cotta">
+              <button class="dish" type="button" aria-pressed="false" data-image="assets/images/menu/dolci-panna-cotta.jpg">
+                <span class="dish-name">Panna cotta</span>
+                <span class="dish-info">Vanilla cream, berries</span>
+                <span class="price">€6</span>
+              </button>
+            </li>
+          </ul>
+        </section>
+        <section class="menu-section reveal">
+          <h2>Drinks</h2>
+          <ul>
+            <li id="house-red">
+              <button class="dish" type="button" aria-pressed="false" data-image="assets/images/menu/drinks-house-red.jpg">
+                <span class="dish-name">House red</span>
+                <span class="dish-info">Glass</span>
+                <span class="price">€5</span>
+              </button>
+            </li>
+            <li id="lemonade">
+              <button class="dish" type="button" aria-pressed="false" data-image="assets/images/menu/drinks-lemonade.jpg">
+                <span class="dish-name">Lemonade</span>
+                <span class="dish-info">Lemon and mint</span>
+                <span class="price">€4</span>
+              </button>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div>
+      <h2 class="footer-title">Find us</h2>
+      <p>12 Via della Luna<br>Demo address, not a real place</p>
+    </div>
+    <div>
+      <h2 class="footer-title">Hours</h2>
+      <p>Tue to Sun, 12:00 to 23:00<br>Monday closed</p>
+    </div>
+    <p class="footer-bye" lang="it">A presto!</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/animations.js"></script>
+</body>
+</html>

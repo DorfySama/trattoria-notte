@@ -1,0 +1,123 @@
+/* Only transform and opacity move here. The one exception is the thin golden oval, which has to be drawn along its line. */
+
+/* Page to page */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: fade-out .35s ease both; }
+::view-transition-new(root) { animation: fade-in .6s .12s ease both; }
+::view-transition-group(dish) { animation-duration: .8s; animation-timing-function: var(--ease); }
+.is-leaving body { opacity: 0; transition: opacity .25s ease; }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+
+/* Header */
+.site-header { view-transition-name: header; transition: transform .5s var(--ease); }
+.site-header::before { transition: opacity .4s ease; }
+.site-header.is-hidden { transform: translateY(-100%); }
+.burger { transition: transform .4s var(--ease); }
+.burger-line { transition: transform .5s var(--ease); }
+.burger:active { transform: scale(.92); }
+
+/* Golden oval */
+.oval path { stroke-dasharray: var(--oval-length, 400); stroke-dashoffset: var(--oval-length, 400); opacity: 0; transition: stroke-dashoffset .9s var(--ease), opacity .2s ease; }
+.oval:focus-visible path { stroke-dashoffset: 0; opacity: 1; }
+@media (hover: hover) { .oval:hover path { stroke-dashoffset: 0; opacity: 1; } }
+
+/* Full screen menu */
+.overlay { transition: visibility 0s .7s; }
+.overlay-arch { transition: transform .7s var(--ease); }
+.overlay-nav a { transition: opacity .25s ease, transform .25s ease; }
+.is-open .overlay { transition-delay: 0s; }
+.is-open .overlay-arch { transition-duration: .95s; }
+.is-open .overlay-nav a { transition: opacity .7s ease, transform .9s var(--ease); }
+.is-open .overlay-nav a:nth-child(1) { transition-delay: .25s; }
+.is-open .overlay-nav a:nth-child(2) { transition-delay: .33s; }
+.is-open .overlay-nav a:nth-child(3) { transition-delay: .41s; }
+
+/* Buttons */
+.button { transition: transform .4s var(--ease); }
+.button::before { transition: transform .6s var(--ease); }
+.button:active { transform: scale(.97); }
+@media (hover: hover) { .button:hover::before { transform: translateY(-15%); } }
+
+/* First screen */
+.line > * { animation: line-up 1.1s .15s var(--ease) both; }
+.line + .line > * { animation-delay: .27s; }
+.lead, .hero .button { animation: fade-in 1s .6s ease both; }
+.hero .button { animation-delay: .75s; }
+.hero-scene img { animation: fade-in 1.6s ease both; }
+@keyframes line-up { from { transform: translateY(115%); } }
+
+/* Emblem: the moon and the fork swing from animations.js, so they can return smoothly */
+.emblem-dots, .emblem-moon, .emblem-fork { transform-origin: 110px 110px; }
+.emblem-dots { animation: turn 40s linear infinite; }
+.emblem-glow, .emblem-stars { opacity: 0; transition: opacity .7s ease; }
+.emblem.is-lit .emblem-glow, .emblem.is-lit .emblem-stars { opacity: 1; }
+.emblem-shine { opacity: 0; transition: opacity .3s ease; }
+.emblem.is-lit .emblem-shine { opacity: 1; animation: shine 2.4s ease-in-out infinite; }
+.emblem-star { transform-box: fill-box; transform-origin: center; animation: twinkle 1.8s ease-in-out infinite; }
+.emblem-star:nth-child(2) { animation-delay: -.6s; }
+.emblem-star:nth-child(3) { animation-delay: -1.2s; }
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes shine { 60%, 100% { transform: translateY(-128px); } }
+@keyframes twinkle { 0%, 100% { opacity: .15; transform: scale(.5); } 50% { opacity: 1; transform: scale(1); } }
+
+/* Candlelight */
+.glow { animation: flicker 4.6s ease-in-out infinite; }
+.glow-2 { animation-duration: 5.9s; animation-delay: -2.1s; }
+.glow-3 { animation-duration: 3.9s; animation-delay: -1.3s; }
+.glow-4 { animation-duration: 5.2s; animation-delay: -3.4s; }
+@keyframes flicker {
+  0%, 100% { opacity: .75; transform: scale(1); }
+  18% { opacity: 1; transform: scale(1.06); }
+  31% { opacity: .6; transform: scale(.97); }
+  44% { opacity: .9; transform: scale(1.03); }
+  63% { opacity: .7; transform: scale(.99); }
+  78% { opacity: 1; transform: scale(1.08); }
+}
+
+/* Scroll: text settles, photos open from under a curtain */
+.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s ease, transform 1.1s var(--ease); }
+.js .reveal.is-visible { opacity: 1; transform: none; }
+.favourite:nth-child(2) { transition-delay: .12s !important; }
+.favourite:nth-child(3) { transition-delay: .24s !important; }
+.js .curtain::after { content: ""; position: absolute; inset: -1px; background: var(--green); transition: transform 1.3s var(--ease); }
+.js .curtain.is-visible::after { transform: translateY(-101%); }
+
+/* Scroll: slow drift inside the arches */
+@supports (animation-timeline: view()) {
+  .story .arch img { animation: drift linear both; animation-timeline: view(); }
+  @keyframes drift { from { transform: scale(1.16) translateY(-5%); } to { transform: scale(1.16) translateY(5%); } }
+}
+
+/* Dishes */
+.favourite img { transition: transform 1.2s var(--ease); }
+.favourite h3 { transition: transform .6s var(--ease); }
+@media (hover: hover) {
+  .favourite a:hover img { transform: scale(1.12) rotate(4deg); }
+  .favourite a:hover h3 { transform: translateY(-4px); }
+}
+.dish-name, .dish-info { transition: transform .5s var(--ease); }
+.dish::after { transition: transform .7s var(--ease); }
+.plate-photo img { transform: scale(1.12) rotate(-5deg); transition: opacity .55s ease, transform 1.1s var(--ease); }
+.plate-photo img.is-current { transform: none; }
+.plate-caption.is-changing { animation: fade-in .5s ease; }
+
+/* Moving strip */
+.strip-track.is-moving { animation: slide 60s linear infinite; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* Form */
+.picker-panel { transition: opacity .3s ease, transform .45s var(--ease), visibility 0s .45s; }
+.picker.is-open .picker-panel { transition-delay: 0s; }
+.picker-button::after { transition: transform .4s var(--ease); }
+.picker-button[aria-expanded="true"]::after { transform: rotate(180deg); }
+.option::before { transition: opacity .25s ease; }
+@media (hover: hover) { .option:not(:disabled, [aria-pressed="true"]):hover::before { opacity: .22; } }
+.form-note.is-visible { animation: line-up .7s var(--ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+  .js .curtain::after { display: none; }
+}
